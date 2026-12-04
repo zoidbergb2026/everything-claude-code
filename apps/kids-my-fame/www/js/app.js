@@ -132,8 +132,8 @@
         return `<div class="card">
           <div class="day-head"><h3>${L.JOURS[j]} <span class="muted">${L.JOURS_AR[j]}</span></h3><span class="hours">${hours}</span></div>
           ${tt.pause && tt.reprise ? `<p class="muted">Pause midi : sortie ${tt.pause}, reprise ${tt.reprise}</p>` : ''}
-          ${tt.aConfirmer ? '<span class="chip warn">Horaires à confirmer — importez la photo de l\'emploi du temps</span>' : ''}
-          ${tt.cours && tt.cours.length ? `<ul class="list">${tt.cours.map((x) => `<li><span class="time">${esc(x.debut)}</span><span class="grow">${esc(x.matiere)} <span class="muted">${esc(x.fin ? '→ ' + x.fin : '')}</span></span></li>`).join('')}</ul>` : '<p class="muted">Matières du jour non renseignées.</p>'}
+          ${tt.aConfirmer ? '<span class="chip warn">Horaires d\'entrée et de sortie à confirmer (Modifier les horaires)</span>' : ''}
+          ${tt.cours && tt.cours.length ? `<ul class="list">${tt.cours.map((x) => `<li><span class="time">${esc(periode(x))}</span><span class="grow">${esc(x.matiere)} <span class="muted">${esc(x.fin && periode(x) === x.debut ? '→ ' + x.fin : '')}</span></span></li>`).join('')}</ul>` : '<p class="muted">Matières du jour non renseignées.</p>'}
           <div class="row wrap"><button class="btn small ghost" data-act="edit-day" data-day="${j}">Modifier les horaires</button>
           <button class="btn small ghost" data-act="add-seance" data-day="${j}">+ Séance</button>
           ${tt.cours && tt.cours.length ? `<button class="btn small ghost" data-act="clear-seances" data-day="${j}">Vider</button>` : ''}</div>
@@ -210,6 +210,11 @@
     },
   };
 
+  // Séance d'une demi-journée sans horaire précis : afficher « Matin » / « A-midi »
+  function periode(x) {
+    if (!x.fin || L.hmToMin(x.fin) - L.hmToMin(x.debut) <= 90) return x.debut;
+    return L.hmToMin(x.debut) < 720 ? 'Matin' : 'A-midi';
+  }
   function hwItem(h) {
     const late = !h.done && h.date && h.date < today();
     return `<li><input type="checkbox" class="check" data-act="toggle-hw" data-id="${h.id}" ${h.done ? 'checked' : ''} aria-label="Fait">

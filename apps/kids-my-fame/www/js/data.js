@@ -27,12 +27,13 @@
           3: { entree: '08:00', sortie: '15:30', pause: '12:00', reprise: '13:30', aConfirmer: false, cours: [c('08:00', '09:00', 'Arabe'), c('09:00', '10:00', 'Arabe'), c('10:00', '11:00', 'Français'), c('11:00', '12:00', 'Mathématiques'), c('13:30', '14:30', 'Anglais'), c('14:30', '15:30', 'Sciences sociales')] },
           4: { entree: '08:00', sortie: '15:30', pause: '11:00', reprise: '13:30', aConfirmer: false, cours: [c('08:00', '09:00', 'Français ou Anglais'), c('09:00', '10:00', 'Français'), c('10:00', '11:00', 'Sciences sociales'), c('13:30', '14:30', 'Sciences naturelles'), c('14:30', '15:30', 'Arabe')] },
         },
+        // Kawther : tableau fourni le 04/12/2026 (matières par demi-journée, horaires à confirmer)
         kawther: {
-          0: jourEcole('08:00', '11:30', '13:00', '15:00'),
-          1: jourEcole('08:00', '11:30', '13:00', '15:00'),
-          2: { entree: '08:00', sortie: '11:30', cours: [], aConfirmer: true },
-          3: jourEcole('08:00', '11:30', '13:00', '15:00'),
-          4: jourEcole('08:00', '11:30', '13:00', '15:00'),
+          0: { entree: '08:00', pause: '11:30', reprise: '13:00', sortie: '15:00', aConfirmer: true, cours: [c('08:00', '11:30', 'Éducation islamique'), c('08:00', '11:30', 'Mathématiques'), c('08:00', '11:30', 'Lecture'), c('13:00', '15:00', 'Anglais'), c('13:00', '15:00', 'Français')] },
+          1: { entree: '08:00', pause: '11:30', reprise: '13:00', sortie: '15:00', aConfirmer: true, cours: [c('08:00', '11:30', 'Sport'), c('08:00', '11:30', 'Français'), c('08:00', '11:30', "Compréhension de l'oral"), c('08:00', '11:30', 'Éducation physique'), c('13:00', '15:00', 'Expression orale'), c('13:00', '15:00', 'Éducation scientifique'), c('13:00', '15:00', 'Histoire'), c('13:00', '15:00', 'Éducation artistique')] },
+          2: { entree: '08:00', sortie: '11:30', aConfirmer: true, cours: [c('08:00', '11:30', 'Français'), c('08:00', '11:30', 'Éducation islamique'), c('08:00', '11:30', 'Lecture'), c('08:00', '11:30', 'Règles scientifiques')] },
+          3: { entree: '08:00', pause: '11:30', reprise: '13:00', sortie: '15:00', aConfirmer: true, cours: [c('08:00', '11:30', 'Mathématiques'), c('08:00', '11:30', 'Éducation islamique'), c('08:00', '11:30', 'Anglais'), c('13:00', '15:00', 'Lecture'), c('13:00', '15:00', 'Conjugaison (صرف)'), c('13:00', '15:00', 'Dictée'), c('13:00', '15:00', 'Géographie'), c('13:00', '15:00', 'Éducation artistique')] },
+          4: { entree: '08:00', pause: '11:30', reprise: '13:00', sortie: '15:00', aConfirmer: true, cours: [c('08:00', '11:30', 'Éducation islamique'), c('08:00', '11:30', 'Mathématiques'), c('08:00', '11:30', 'Éducation civique'), c('08:00', '11:30', 'Récitation (محفوظات)'), c('13:00', '15:00', 'Production écrite')] },
         },
       },
       // Cours particuliers (Google Agenda : événements récurrents existants)

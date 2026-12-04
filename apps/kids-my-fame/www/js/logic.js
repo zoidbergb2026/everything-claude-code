@@ -321,7 +321,7 @@
           if (!it.matiere) { day.pause = it.pause || ''; day.reprise = it.reprise || ''; }
           if (it.heure && (!day.entree || it.heure < day.entree || !it.matiere)) day.entree = it.heure;
           if (it.heure_fin && (!day.sortie || it.heure_fin > day.sortie || !it.matiere)) day.sortie = it.heure_fin;
-          day.aConfirmer = false;
+          if (!it.matiere) day.aConfirmer = false;
         }
         return both.length;
       }
