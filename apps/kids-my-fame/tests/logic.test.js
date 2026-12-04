@@ -63,9 +63,9 @@ t('intégration + rappels veille après-midi', () => {
   const now = new Date(2026, 11, 4, 12, 0);
   const r = L.buildReminders(s, now, 21);
   const veille = r.find((x) => /Demain : Composition/.test(x.title) && x.child === 'yacine');
-  assert.ok(/Éducation islamique/.test(veille.title), veille.title);
-  assert.ok(!r.some((x) => /Toutes matières/.test(x.title) && x.child === 'yacine'), 'pas de doublon générique');
-  assert.ok(r.some((x) => /Toutes matières/.test(x.title) && x.child === 'kawther'));
+  assert.ok(/Arabe/.test(veille.title), veille.title);
+  assert.ok(r.some((x) => /Demain : Composition de Éducation islamique/.test(x.title) && x.child === 'kawther'));
+  assert.ok(!r.some((x) => /Toutes matières/.test(x.title) && x.at.getDate() >= 5 && x.at.getDate() <= 9), 'pas de doublon générique');
   assert.ok(!r.some((x) => /Toutes matières/.test(x.title) && x.at.getDay() === 5), 'pas de rappel vendredi pour un jour non scolaire');
   assert.ok(veille, 'rappel veille composition');
   assert.strictEqual(veille.at.getDate(), 5);
@@ -90,5 +90,27 @@ t('pas de doublon d\'évaluation', () => {
 t('KMF collé', () => {
   const items = L.extractKmf('Voici :\nKMF:[{"rubrique":"vacances","date":"2027-03-19","date_fin":"2027-04-03","texte":"Printemps"}]');
   assert.strictEqual(items.length, 1);
+});
+t('compositions T1 + migration des données enregistrées', () => {
+  const s = state();
+  const y = s.evaluations.filter((e) => e.child === 'yacine' && e.id.startsWith('cy1-'));
+  assert.strictEqual(y.length, 9);
+  assert.ok(y.some((e) => e.matiere === 'Physique' && e.date === '2026-12-09' && e.heure === '08:00' && e.heureFin === '09:30'));
+  assert.strictEqual(s.evaluations.filter((e) => e.id.startsWith('ck1-')).length, 7);
+  // ancienne version 2.3 : compositions détaillées attribuées à Yacine, sans dataRev
+  const old = state();
+  delete old.dataRev;
+  old.evaluations = old.evaluations.filter((e) => !/^c[yk]1-/.test(e.id)).concat([
+    { id: 'cy1-0', child: 'yacine', type: 'composition', matiere: 'Éducation islamique', date: '2026-12-06', dateFin: '', source: 'Photo' },
+    { id: 'x', child: 'yacine', type: 'composition', matiere: 'Arabe', date: '2026-12-07', dateFin: '', source: 'Claude via Google Agenda' },
+  ]);
+  global.window.KMFData.migrate(old);
+  assert.strictEqual(old.dataRev, 1);
+  assert.ok(!old.evaluations.some((e) => e.child === 'yacine' && e.matiere === 'Éducation islamique' && e.date === '2026-12-06'));
+  assert.strictEqual(old.evaluations.filter((e) => /^c[yk]1-/.test(e.id)).length, 16);
+  assert.ok(old.evaluations.some((e) => /^Toutes mati/.test(e.matiere)));
+  const before = old.evaluations.length;
+  global.window.KMFData.migrate(old);
+  assert.strictEqual(old.evaluations.length, before);
 });
 console.log(`${n} tests OK`);

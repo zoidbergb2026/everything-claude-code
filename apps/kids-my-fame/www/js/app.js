@@ -231,7 +231,7 @@
         const last = e.dateFin || e.date;
         const cls = last < t ? 'past' : (e.date <= L.addDays(t, 3) ? 'soon' : '');
         const graded = state.grades.some((g) => g.child === c && g.matiere === e.matiere && g.date >= e.date && g.date <= L.addDays(last, 30));
-        return `<tr class="${cls}"><td>${L.frDate(e.date)}${e.dateFin && e.dateFin !== e.date ? '<br>→ ' + L.frDate(e.dateFin) : ''}${e.heure ? '<br>' + esc(e.heure) : ''}</td>
+        return `<tr class="${cls}"><td>${L.frDate(e.date)}${e.dateFin && e.dateFin !== e.date ? '<br>→ ' + L.frDate(e.dateFin) : ''}${e.heure ? '<br>' + esc(e.heure + (e.heureFin ? '–' + e.heureFin : '')) : ''}</td>
         <td>${e.type === 'composition' ? 'Composition' : 'Devoir'}</td><td>${esc(e.matiere)}${e.texte ? `<br><span class="muted">${esc(e.texte)}</span>` : ''}</td>
         <td>${last < t ? (graded ? '<span class="chip ok">noté</span>' : '<span class="chip">passé</span>') : `${L.frDate(L.addDays(e.date, -1)).slice(0, 10)} ${esc(state.settings.heureVeille)}`}</td>
         ${upcomingOnly ? '' : `<td><button class="btn small ghost" data-act="cal-eval" data-id="${e.id}">📅</button> <button class="btn small ghost" data-act="del" data-coll="evaluations" data-id="${e.id}">✕</button></td>`}</tr>`;
@@ -473,7 +473,7 @@
     },
     'cal-eval'(d) {
       const e = state.evaluations.find((x) => x.id === d.id); if (!e) return;
-      S.openExternal(S.Calendar.addUrl({ titre: `📝 ${e.type === 'composition' ? 'Composition' : 'Devoir'} ${e.matiere} — ${L.ENFANTS[e.child].nom}`, date: e.date, heure: e.heure, details: e.texte }));
+      S.openExternal(S.Calendar.addUrl({ titre: `📝 ${e.type === 'composition' ? 'Composition' : 'Devoir'} ${e.matiere} — ${L.ENFANTS[e.child].nom}`, date: e.date, heure: e.heure, heureFin: e.heureFin, details: e.texte }));
     },
     'add-pay'() { payForm(null); },
     'edit-pay'(d) { payForm(state.payments.find((x) => x.id === d.id)); },

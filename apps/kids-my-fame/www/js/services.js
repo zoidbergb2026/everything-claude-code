@@ -16,7 +16,10 @@
         if (!raw) return base;
         const saved = JSON.parse(raw);
         saved.settings = Object.assign({}, base.settings, saved.settings || {});
-        for (const k of Object.keys(base)) if (saved[k] === undefined) saved[k] = base[k];
+        for (const k of Object.keys(base)) if (saved[k] === undefined && k !== 'dataRev') saved[k] = base[k];
+        const rev = saved.dataRev;
+        root.KMFData.migrate(saved);
+        if (rev !== saved.dataRev) Store.save(saved); // migration appliquée une seule fois
         return saved;
       } catch (_) { return base; }
     },

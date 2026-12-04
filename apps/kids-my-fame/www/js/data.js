@@ -10,9 +10,51 @@
 
   const c = (debut, fin, matiere) => ({ debut, fin, matiere });
 
+  // Compositions du 1er trimestre, d'après les deux tableaux photographiés le 04/12/2026.
+  // Le tableau manuscrit avec horaires (physique, sciences naturelles : niveau CEM) est celui de Yacine ;
+  // le premier tableau (matières du primaire, تربية تشكيلية) est attribué à Kawther.
+  const COMPOS_T1 = {
+    yacine: [
+      ['2026-12-06', 'Arabe', '08:00', '10:00'], ['2026-12-06', 'Histoire-Géographie', '10:00', '12:00'],
+      ['2026-12-07', 'Anglais', '08:00', '09:30'], ['2026-12-07', 'Sciences naturelles', '09:45', '10:15'],
+      ['2026-12-08', 'Mathématiques', '08:00', '10:00'],
+      ['2026-12-09', 'Physique', '08:00', '09:30'], ['2026-12-09', 'Éducation civique', '09:45', '10:45'],
+      ['2026-12-10', 'Français', '', ''], ['2026-12-10', 'Éducation islamique', '', ''],
+    ],
+    kawther: [
+      ['2026-12-06', 'Éducation islamique'], ['2026-12-06', 'Anglais'],
+      ['2026-12-07', 'Arabe'], ['2026-12-07', 'Éducation civique'],
+      ['2026-12-08', 'Mathématiques'], ['2026-12-09', 'Histoire-Géographie'],
+      ['2026-12-10', 'Éducation artistique'],
+    ],
+  };
+
+  function compositionsT1() {
+    return Object.entries(COMPOS_T1).flatMap(([child, rows]) => rows.map(([date, matiere, heure, heureFin], i) => ({
+      id: `c${child[0]}1-${i}`, child, type: 'composition', matiere, date, dateFin: '', heure: heure || '', heureFin: heureFin || '',
+      texte: heure || child === 'kawther' ? '1er trimestre' : '1er trimestre (horaire non indiqué)',
+      source: 'Photo',
+    })));
+  }
+
+  // Révisions des données : appliquées une seule fois aux données déjà enregistrées sur le téléphone.
+  const DATA_REV = 1;
+  function migrate(state) {
+    const rev = state.dataRev || 0;
+    if (rev < 1) {
+      // v2.4 : remplace les compositions détaillées du 1er trimestre (06–10/12/2026) par les deux tableaux.
+      const detail = (e) => e.date >= '2026-12-06' && e.date <= '2026-12-10' && !e.dateFin && e.type === 'composition'
+        && !/^Toutes mati/.test(e.matiere) && (e.source === 'Photo' || /Google Agenda/.test(e.source || ''));
+      state.evaluations = (state.evaluations || []).filter((e) => !detail(e)).concat(compositionsT1());
+    }
+    state.dataRev = DATA_REV;
+    return state;
+  }
+
   function defaults() {
     return {
       version: 2,
+      dataRev: DATA_REV,
       children: {
         yacine: { nom: 'Yacine', niveau: '1re année moyenne (CEM)', ecole: '' },
         kawther: { nom: 'Kawther', niveau: '3e année primaire', ecole: '' },
@@ -54,13 +96,7 @@
         { id: `c1${c}`, child: c, type: 'composition', matiere: 'Toutes matières (1er trimestre)', date: '2026-12-06', dateFin: '2026-12-10', heure: '', texte: 'Examens du 1er trimestre', source: 'Google Agenda' },
         { id: `c2${c}`, child: c, type: 'composition', matiere: 'Toutes matières (2e trimestre)', date: '2027-03-02', dateFin: '2027-03-08', heure: '', texte: 'Jours : 2, 3, 4, 7 et 8 mars 2027', source: 'Google Agenda' },
         { id: `c3${c}`, child: c, type: 'composition', matiere: 'Toutes matières (3e trimestre)', date: '2027-05-23', dateFin: '2027-05-27', heure: '', texte: 'Examens du 3e trimestre', source: 'Google Agenda' },
-      ]).concat([
-        // Calendrier des compositions du 1er trimestre de Yacine (photo du 04/12/2026)
-        ['2026-12-06', 'Éducation islamique'], ['2026-12-06', 'Anglais'],
-        ['2026-12-07', 'Arabe'], ['2026-12-07', 'Éducation civique'],
-        ['2026-12-08', 'Mathématiques'], ['2026-12-09', 'Histoire-Géographie'],
-        ['2026-12-10', 'Éducation artistique'],
-      ].map(([date, matiere], i) => ({ id: `cy1-${i}`, child: 'yacine', type: 'composition', matiere, date, dateFin: '', heure: '', texte: 'Composition du 1er trimestre', source: 'Photo' }))),
+      ]).concat(compositionsT1()),
       homework: [],
       grades: [],
       // Vacances scolaires (décision n°41 du 28/09/2026) + jours fériés Algérie
@@ -95,5 +131,5 @@
     };
   }
 
-  root.KMFData = { defaults };
+  root.KMFData = { defaults, migrate, DATA_REV };
 })(window);

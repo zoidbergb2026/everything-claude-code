@@ -330,7 +330,7 @@
         return both.length;
       case 'evaluation':
         if (!it.date) return 0;
-        both.filter((e) => !state.evaluations.some((x) => x.child === e && x.date === it.date && x.matiere === (it.matiere || ''))).forEach((e) => state.evaluations.push({ id: uid(), child: e, type: it.type === 'composition' ? 'composition' : 'devoir', matiere: it.matiere || '', date: it.date, dateFin: it.date_fin || '', heure: it.heure || '', texte: it.texte || '', source: src }));
+        both.filter((e) => !state.evaluations.some((x) => x.child === e && x.date === it.date && x.matiere === (it.matiere || ''))).forEach((e) => state.evaluations.push({ id: uid(), child: e, type: it.type === 'composition' ? 'composition' : 'devoir', matiere: it.matiere || '', date: it.date, dateFin: it.date_fin || '', heure: it.heure || '', heureFin: it.heure_fin || '', texte: it.texte || '', source: src }));
         return both.length;
       case 'note':
         if (!it.note) return 0;
