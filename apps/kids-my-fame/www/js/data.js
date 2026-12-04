@@ -8,6 +8,8 @@
     return { entree, pause, reprise, sortie, cours: [], aConfirmer: true };
   }
 
+  const c = (debut, fin, matiere) => ({ debut, fin, matiere });
+
   function defaults() {
     return {
       version: 2,
@@ -17,12 +19,13 @@
       },
       // 0 = dimanche … 4 = jeudi. Mardi après-midi libre (horaires usuels, à confirmer par OCR).
       timetable: {
+        // Yacine : tableau « جدول حصصي الأسبوعي » fourni le 04/12/2026
         yacine: {
-          0: jourEcole('08:00', '12:00', '13:00', '16:00'),
-          1: jourEcole('08:00', '12:00', '13:00', '16:00'),
-          2: { entree: '08:00', sortie: '12:00', cours: [], aConfirmer: true },
-          3: jourEcole('08:00', '12:00', '13:00', '16:00'),
-          4: jourEcole('08:00', '12:00', '13:00', '16:00'),
+          0: { entree: '08:00', sortie: '15:30', pause: '12:00', reprise: '13:30', aConfirmer: false, cours: [c('08:00', '09:00', 'Technologie'), c('09:00', '10:00', 'Arabe ou Mathématiques'), c('10:00', '11:00', 'Éducation islamique'), c('11:00', '12:00', 'Mathématiques'), c('13:30', '14:30', 'Arabe'), c('14:30', '15:30', 'Anglais')] },
+          1: { entree: '08:00', sortie: '15:30', pause: '12:00', reprise: '13:30', aConfirmer: false, cours: [c('08:00', '09:00', 'Anglais'), c('09:00', '10:00', 'Sciences sociales'), c('10:00', '11:00', 'Mathématiques'), c('11:00', '12:00', 'Français'), c('13:30', '14:30', 'Éducation physique'), c('14:30', '15:30', 'Éducation physique')] },
+          2: { entree: '08:00', sortie: '12:00', aConfirmer: false, cours: [c('08:00', '09:00', 'Sciences'), c('09:00', '10:00', 'Technologie'), c('10:00', '11:00', 'Mathématiques'), c('11:00', '12:00', 'Arabe')] },
+          3: { entree: '08:00', sortie: '15:30', pause: '12:00', reprise: '13:30', aConfirmer: false, cours: [c('08:00', '09:00', 'Arabe'), c('09:00', '10:00', 'Arabe'), c('10:00', '11:00', 'Français'), c('11:00', '12:00', 'Mathématiques'), c('13:30', '14:30', 'Anglais'), c('14:30', '15:30', 'Sciences sociales')] },
+          4: { entree: '08:00', sortie: '15:30', pause: '11:00', reprise: '13:30', aConfirmer: false, cours: [c('08:00', '09:00', 'Français ou Anglais'), c('09:00', '10:00', 'Français'), c('10:00', '11:00', 'Sciences sociales'), c('13:30', '14:30', 'Sciences naturelles'), c('14:30', '15:30', 'Arabe')] },
         },
         kawther: {
           0: jourEcole('08:00', '11:30', '13:00', '15:00'),
