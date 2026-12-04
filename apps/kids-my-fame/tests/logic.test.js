@@ -51,6 +51,7 @@ t('analyse locale', () => {
 });
 function state() {
   global.window = {};
+  delete require.cache[require.resolve('../www/js/data.js')];
   require('../www/js/data.js');
   return global.window.KMFData.defaults();
 }
@@ -62,6 +63,10 @@ t('intégration + rappels veille après-midi', () => {
   const now = new Date(2026, 11, 4, 12, 0);
   const r = L.buildReminders(s, now, 21);
   const veille = r.find((x) => /Demain : Composition/.test(x.title) && x.child === 'yacine');
+  assert.ok(/Éducation islamique/.test(veille.title), veille.title);
+  assert.ok(!r.some((x) => /Toutes matières/.test(x.title) && x.child === 'yacine'), 'pas de doublon générique');
+  assert.ok(r.some((x) => /Toutes matières/.test(x.title) && x.child === 'kawther'));
+  assert.ok(!r.some((x) => /Toutes matières/.test(x.title) && x.at.getDay() === 5), 'pas de rappel vendredi pour un jour non scolaire');
   assert.ok(veille, 'rappel veille composition');
   assert.strictEqual(veille.at.getDate(), 5);
   assert.strictEqual(veille.at.getHours(), 16);
@@ -75,6 +80,12 @@ t('intégration + rappels veille après-midi', () => {
   assert.ok(r.some((x) => /Cours de Arabe — Yacine/.test(x.title)));
   assert.ok(r.some((x) => /Paiement Mathématiques \+ Physique/.test(x.title) && x.at.getDate() === 15));
   assert.ok(r.every((x, i) => x.id === i + 1));
+});
+t('pas de doublon d\'évaluation', () => {
+  const s = state();
+  const n = s.evaluations.length;
+  L.applyItem(s, { rubrique: 'evaluation', enfant: 'yacine', type: 'composition', matiere: 'Mathématiques', date: '2026-12-08' });
+  assert.strictEqual(s.evaluations.length, n);
 });
 t('KMF collé', () => {
   const items = L.extractKmf('Voici :\nKMF:[{"rubrique":"vacances","date":"2027-03-19","date_fin":"2027-04-03","texte":"Printemps"}]');

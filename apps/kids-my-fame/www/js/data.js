@@ -54,7 +54,13 @@
         { id: `c1${c}`, child: c, type: 'composition', matiere: 'Toutes matières (1er trimestre)', date: '2026-12-06', dateFin: '2026-12-10', heure: '', texte: 'Examens du 1er trimestre', source: 'Google Agenda' },
         { id: `c2${c}`, child: c, type: 'composition', matiere: 'Toutes matières (2e trimestre)', date: '2027-03-02', dateFin: '2027-03-08', heure: '', texte: 'Jours : 2, 3, 4, 7 et 8 mars 2027', source: 'Google Agenda' },
         { id: `c3${c}`, child: c, type: 'composition', matiere: 'Toutes matières (3e trimestre)', date: '2027-05-23', dateFin: '2027-05-27', heure: '', texte: 'Examens du 3e trimestre', source: 'Google Agenda' },
-      ]),
+      ]).concat([
+        // Calendrier des compositions du 1er trimestre de Yacine (photo du 04/12/2026)
+        ['2026-12-06', 'Éducation islamique'], ['2026-12-06', 'Anglais'],
+        ['2026-12-07', 'Arabe'], ['2026-12-07', 'Éducation civique'],
+        ['2026-12-08', 'Mathématiques'], ['2026-12-09', 'Histoire-Géographie'],
+        ['2026-12-10', 'Éducation artistique'],
+      ].map(([date, matiere], i) => ({ id: `cy1-${i}`, child: 'yacine', type: 'composition', matiere, date, dateFin: '', heure: '', texte: 'Composition du 1er trimestre', source: 'Photo' }))),
       homework: [],
       grades: [],
       // Vacances scolaires (décision n°41 du 28/09/2026) + jours fériés Algérie

@@ -330,7 +330,7 @@
         return both.length;
       case 'evaluation':
         if (!it.date) return 0;
-        both.forEach((e) => state.evaluations.push({ id: uid(), child: e, type: it.type === 'composition' ? 'composition' : 'devoir', matiere: it.matiere || '', date: it.date, dateFin: it.date_fin || '', heure: it.heure || '', texte: it.texte || '', source: src }));
+        both.filter((e) => !state.evaluations.some((x) => x.child === e && x.date === it.date && x.matiere === (it.matiere || ''))).forEach((e) => state.evaluations.push({ id: uid(), child: e, type: it.type === 'composition' ? 'composition' : 'devoir', matiere: it.matiere || '', date: it.date, dateFin: it.date_fin || '', heure: it.heure || '', texte: it.texte || '', source: src }));
         return both.length;
       case 'note':
         if (!it.note) return 0;
@@ -394,10 +394,14 @@
       if (vac && vac.debut === d) add(atTime(addDays(d, -1), '18:00'), '🌴 Vacances demain', vac.titre || 'Pas d\'école', '');
     }
     // devoirs & compositions : rappel l'après-midi de la veille
+    const precise = (c, d) => state.evaluations.some((e) => e.child === c && e.date === d && !e.dateFin && !/^Toutes mati/.test(e.matiere));
     for (const ev of state.evaluations) {
       const last = ev.dateFin || ev.date;
+      const generique = /^Toutes mati/.test(ev.matiere);
       for (let d = ev.date; d && d <= last && d <= end; d = addDays(d, 1)) {
         if (d < today) continue;
+        if (generique && precise(ev.child, d)) continue; // le calendrier détaillé remplace la période générale
+        if (generique && !estJourEcole(d, [])) continue;
         const nom = ENFANTS[ev.child].nom;
         const quoi = ev.type === 'composition' ? 'Composition' : 'Devoir surveillé';
         add(atTime(addDays(d, -1), S.heureVeille), `📝 Demain : ${quoi}${ev.matiere ? ' de ' + ev.matiere : ''} — ${nom}`, `Révisions ce soir${ev.heure ? ' · ' + ev.heure : ''}`, ev.child);
