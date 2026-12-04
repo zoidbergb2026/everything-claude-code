@@ -1,0 +1,24 @@
+{
+  "name": "kids-my-fame",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Kids My Fame - organisation scolaire de Yacine et Kawther (Android, Capacitor)",
+  "scripts": {
+    "vendor": "node scripts/vendor.js",
+    "sync": "npm run vendor && npx cap sync android",
+    "apk": "npm run sync && cd android && ./gradlew assembleRelease",
+    "test": "node tests/logic.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11",
+    "@capacitor/local-notifications": "7.0.7",
+    "tesseract.js": "5.1.1",
+    "tesseract.js-core": "5.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11",
+    "esbuild": "0.25.10"
+  }
+}

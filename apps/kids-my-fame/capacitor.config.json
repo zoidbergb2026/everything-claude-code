@@ -1,0 +1,10 @@
+{
+  "appId": "com.kidsmyfame.app",
+  "appName": "Kids My Fame",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "LocalNotifications": { "smallIcon": "ic_stat_kmf", "iconColor": "#1565C0" }
+  }
+}
